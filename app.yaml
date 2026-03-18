@@ -1,0 +1,23 @@
+command:
+  - uvicorn
+  - app:app
+  - --host
+  - "0.0.0.0"
+  - --port
+  - "8000"
+
+resources:
+  - name: annotation-sql-warehouse
+    sql_warehouse:
+      id: e5c900ff12e4aea0
+      permission: CAN_USE
+
+env:
+  - name: APP_CATALOG
+    value: main
+  - name: APP_SCHEMA
+    value: gestamp_defect_detection
+  - name: APP_VOLUME_NAME
+    value: raw_images
+  - name: APP_WAREHOUSE_ID
+    value: e5c900ff12e4aea0
